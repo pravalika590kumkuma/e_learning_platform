@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - NexusLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .module-section {
+      display: none;
+    }
+
+    .module-section.active {
+      display: block;
+    }
+
+    .item-card {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid var(--glass-border);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-window {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--accent-color);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container navbar">
+    <div class="brand">
+      <i class="fa-solid fa-user-graduate text-gradient"></i>
+      <span>Student <span class="text-gradient">Portal</span></span>
+    </div>
+    <div class="nav-links">
+      <span id="user-info" style="margin-right: 1rem; font-weight: bold;">Loading...</span>
+      <button id="logout-btn" class="btn btn-outline btn-small"><i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Logout</button>
+    </div>
+  </div>
+
+  <div class="container dashboard-grid">
+    <aside class="sidebar">
+      <div class="sidebar-link active" data-target="overview-module"><i class="fa-solid fa-house"></i> Overview</div>
+      <div class="sidebar-link" data-target="announcements-module"><i class="fa-solid fa-bullhorn"></i> Announcements</div>
+      <div class="sidebar-link" data-target="videos-module"><i class="fa-solid fa-video"></i> Videos</div>
+      <div class="sidebar-link" data-target="live-module"><i class="fa-solid fa-headset"></i> Live Classes</div>
+      <div class="sidebar-link" data-target="assignments-module"><i class="fa-solid fa-file-signature"></i> Assignments</div>
+      <div class="sidebar-link" data-target="images-module"><i class="fa-solid fa-image"></i> Images</div>
+      <div class="sidebar-link" data-target="quizzes-module"><i class="fa-regular fa-circle-check"></i> Quizzes</div>
+      <div class="sidebar-link" data-target="doubts-module"><i class="fa-regular fa-comments"></i> My Doubts</div>
+    </aside>
+
+    <main class="main-content-area glass-container">
+
+      <!-- OVERVIEW (Dashboard Summary) -->
+      <section id="overview-module" class="module-section active">
+        <h2>Dashboard Overview</h2>
+        <p class="fs-sm mb-3">Welcome to your portal. Here is a summary of your branch content.</p>
+        <div class="grid-2 mt-2">
+          <div class="item-card overview-card" data-link="announcements-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-bullhorn text-gradient"></i> Announcements</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-announcements" style="font-weight: bold; color: var(--accent-color);">0</span> updates</p>
+          </div>
+          <div class="item-card overview-card" data-link="videos-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-video text-gradient"></i> Videos</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-videos" style="font-weight: bold; color: var(--accent-color);">0</span> uploaded</p>
+          </div>
+          <div class="item-card overview-card" data-link="live-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-headset text-gradient"></i> Live Classes</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-live" style="font-weight: bold; color: var(--accent-color);">0</span> scheduled</p>
+          </div>
+          <div class="item-card overview-card" data-link="assignments-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-file-signature text-gradient"></i> Assignments</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-assignments" style="font-weight: bold; color: var(--accent-color);">0</span> available</p>
+          </div>
+          <div class="item-card overview-card" data-link="images-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-image text-gradient"></i> Images</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-images" style="font-weight: bold; color: var(--accent-color);">0</span> items</p>
+          </div>
+          <div class="item-card overview-card" data-link="quizzes-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-regular fa-circle-check text-gradient"></i> Quizzes</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-quizzes" style="font-weight: bold; color: var(--accent-color);">0</span> available</p>
+        </div>
+
+        <div style="margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+          <h3><i class="fa-solid fa-chalkboard-user text-gradient"></i> Your Branch Faculty</h3>
+          <p class="fs-sm mb-2 text-secondary">Professors assigned to your course.</p>
+          <div id="faculty-list" class="grid-2">Loading...</div>
+        </div>
+      </section>
+
+      <section id="announcements-module" class="module-section">
+        <h2>Announcements & Notifications</h2>
+        <p class="fs-sm mb-3">Recent updates from your branch faculty.</p>
+        <div id="announcement-list">Loading announcements...</div>
+      </section>
+
+      <section id="videos-module" class="module-section">
+        <h2>Video Lectures</h2>
+        <p class="fs-sm mb-2">Watch the latest recorded lectures from your faculty.</p>
+        <div id="video-list" class="mt-2 grid-2">Loading...</div>
+      </section>
+
+      <section id="live-module" class="module-section">
+        <h2>Live Classes</h2>
+        <p class="fs-sm mb-2">Join scheduled classes.</p>
+        <div id="live-list" class="mt-2">Loading...</div>
+      </section>
+
+      <section id="assignments-module" class="module-section">
+        <h2>Assignments</h2>
+        <p class="fs-sm mb-2">Review assignments and submit your work link.</p>
+        <div id="assign-list" class="mt-2">Loading...</div>
+      </section>
+
+      <section id="images-module" class="module-section">
+        <h2>Images Collection</h2>
+        <p class="fs-sm mb-2">Visual notes and diagrams shared by your faculty.</p>
+        <div id="images-list" class="mt-2 grid-2">Loading...</div>
+      </section>
+
+      <!-- QUIZZES -->
+      <section id="quizzes-module" class="module-section">
+        <h2>Branch Quizzes</h2>
+        <p class="fs-sm mb-2">Click on a quiz to launch the assessment.</p>
+        <div id="quiz-list-container" class="mt-2 text-secondary">Loading...</div>
+      </section>
+
+      <!-- DOUBTS -->
+      <section id="doubts-module" class="module-section">
+        <h2>Ask a Doubt</h2>
+        <form id="doubt-form" class="mt-2 mb-3">
+          <div class="form-group">
+            <label>Describe your question</label>
+            <textarea id="doubt-content" class="form-control" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Post Doubt</button>
+        </form>
+
+        <h3>Doubts Discussion</h3>
+        <p class="fs-sm mb-2">Your doubts and faculty replies.</p>
+        <div id="doubts-list">Loading...</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+   <script src="js/firebase-config.js"></script>
+   <script src="js/auth.js"></script>
+   <script src="js/url-helper.js"></script>
+   <script src="js/student.js"></script>
+</body>
+
+</html>

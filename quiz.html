@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Assessment - NexusLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="quiz-body">
+
+  <div class="quiz-navbar">
+    <div class="brand">
+      <i class="fa-solid fa-graduation-cap text-gradient"></i>
+      <span>Nexus<span class="text-gradient">Learn</span> NPTEL Assessment</span>
+    </div>
+    <div class="quiz-nav-links">
+      <span id="quiz-title-display" style="font-weight: bold; margin-right: 1rem;">Loading...</span>
+      <a href="student-dashboard.html" class="btn btn-outline btn-small"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+  </div>
+
+  <div class="quiz-container">
+    <aside class="quiz-sidebar glass-container">
+      <h3><i class="fa-solid fa-list-check text-gradient"></i> Navigation</h3>
+      <div id="q-nav-grid" class="q-grid mt-2">
+        <!-- populated via js -->
+      </div>
+      <div class="mt-3">
+        <div class="status-legend"><span class="status-box answered"></span> Answered</div>
+        <div class="status-legend"><span class="status-box unanswered"></span> Unanswered</div>
+      </div>
+    </aside>
+
+    <main class="quiz-main">
+      <div class="document-viewer glass-container">
+        <h4 class="mb-1"><i class="fa-regular fa-file-pdf text-gradient"></i> Question Document / Image</h4>
+        <div id="quiz-image-container" class="hidden" style="margin-bottom: 1rem; text-align: center;">
+          <img id="quiz-image-preview" src="" alt="Quiz Question Paper" style="max-width: 100%; border-radius: 8px; border: 2px solid var(--accent-color);">
+        </div>
+        <iframe id="quiz-iframe" src="" frameborder="0" style="width: 100%; height: 500px;" class="hidden"></iframe>
+        <div id="quiz-link-container" class="mt-2">
+          <a id="quiz-link" href="#" target="_blank" class="btn btn-outline btn-small" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">
+            <i class="fa-solid fa-download"></i> Download / View Question Paper
+          </a>
+        </div>
+      </div>
+
+      <div class="answer-sheet glass-container">
+        <h4 class="mb-1"><i class="fa-solid fa-pen-to-square text-gradient"></i> Answers</h4>
+        <p class="fs-sm text-secondary mb-2">Select the correct option for each question based on the document.</p>
+        
+        <form id="quiz-submission-form">
+          <div id="questions-list">
+            <!-- populated via js -->
+          </div>
+          <button type="submit" class="btn btn-primary mt-2" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Submit Answers</button>
+        </form>
+
+        <div id="quiz-result-area" class="hidden mt-2" style="padding: 1rem; border-radius: 8px; text-align: center;">
+          <h3 id="score-display"></h3>
+          <p id="score-message" class="fs-sm mt-1"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/url-helper.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

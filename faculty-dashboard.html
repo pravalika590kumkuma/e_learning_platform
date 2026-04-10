@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard - NexusLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .module-section { display: none; }
+    .module-section.active { display: block; }
+    .item-card { background: rgba(30, 41, 59, 0.4); border: 1px solid var(--glass-border); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+  <div class="container navbar">
+    <div class="brand">
+      <i class="fa-solid fa-chalkboard-user text-gradient"></i>
+      <span>Faculty <span class="text-gradient">Workspace</span></span>
+    </div>
+    <div class="nav-links">
+      <span id="user-info" style="margin-right: 1rem; font-weight: bold;">Loading...</span>
+      <button id="logout-btn" class="btn btn-outline btn-small"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+
+  <div class="container dashboard-grid">
+    <aside class="sidebar">
+      <div class="sidebar-link active" data-target="overview-module"><i class="fa-solid fa-house"></i> Overview</div>
+      <div class="sidebar-link" data-target="assignments-module"><i class="fa-solid fa-file-signature"></i> Assignments</div>
+      <div class="sidebar-link" data-target="videos-module"><i class="fa-solid fa-video"></i> Video Lectures</div>
+      <div class="sidebar-link" data-target="live-module"><i class="fa-solid fa-headset"></i> Live Classes</div>
+      <div class="sidebar-link" data-target="announcements-module"><i class="fa-solid fa-bullhorn"></i> Announcements</div>
+      <div class="sidebar-link" data-target="images-module"><i class="fa-solid fa-image"></i> Images</div>
+      <div class="sidebar-link" data-target="quizzes-module"><i class="fa-regular fa-circle-check"></i> Quizzes</div>
+      <div class="sidebar-link" data-target="doubts-module"><i class="fa-regular fa-comments"></i> Student Doubts</div>
+      <div class="sidebar-link" data-target="activity-module"><i class="fa-solid fa-chart-line"></i> Student Activity</div>
+    </aside>
+
+    <main class="main-content-area glass-container">
+
+      <!-- OVERVIEW MODULE -->
+      <section id="overview-module" class="module-section active">
+        <h2>Dashboard Overview</h2>
+        <p class="fs-sm mb-3">Welcome to your workspace. Here is a summary of your branch metrics.</p>
+        <div class="grid-2 mt-2">
+          <div class="item-card overview-card" data-link="doubts-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-regular fa-comments text-gradient"></i> Doubts</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-doubts" style="font-weight: bold; color: var(--accent-color);">0</span> recorded</p>
+          </div>
+          <div class="item-card overview-card" data-link="activity-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-chart-line text-gradient"></i> Activity Logs</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-activity" style="font-weight: bold; color: var(--accent-color);">0</span> interactions</p>
+          </div>
+          <div class="item-card overview-card" data-link="assignments-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-file-signature text-gradient"></i> Submissions</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-submissions" style="font-weight: bold; color: var(--accent-color);">0</span> received</p>
+          </div>
+          <div class="item-card overview-card" data-link="quizzes-module" style="cursor: pointer; transition: 0.2s;">
+            <h3><i class="fa-solid fa-star text-gradient"></i> Quiz Scores</h3>
+            <p class="fs-sm mt-1">Total: <span id="count-quiz_scores" style="font-weight: bold; color: var(--accent-color);">0</span> logged</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+          <h3><i class="fa-solid fa-user-graduate text-gradient"></i> Your Students (<span id="count-students">0</span>)</h3>
+          <p class="fs-sm mb-2 text-secondary">Registered students in your branch.</p>
+          <div id="students-list" class="grid-2">Loading...</div>
+        </div>
+      </section>
+      
+      <!-- ASSIGNMENTS MODULE -->
+      <section id="assignments-module" class="module-section">
+        <h2>Post Assignment</h2>
+        <form id="assignment-form" class="mt-2">
+          <div class="form-group">
+            <label>Assignment Title</label>
+            <input type="text" id="assign-title" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Description / Details</label>
+            <textarea id="assign-desc" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Last Date of Submission</label>
+            <input type="date" id="assign-date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Downloadable Material URL (e.g. Drive Link, PDF, DOCX)</label>
+            <input type="url" id="assign-url" class="form-control" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn btn-primary">Create Assignment</button>
+        </form>
+        <div id="assign-msg" class="mt-1" style="color: var(--success-color);"></div>
+
+        <h3 class="mt-3">Active Assignments</h3>
+        <p class="fs-sm text-secondary mb-2">Assignments you have posted.</p>
+        <div id="faculty-assignment-list">Loading...</div>
+
+        <h3 class="mt-3">Student Submissions</h3>
+        <p class="fs-sm text-secondary mb-2">Submitted links from students.</p>
+        <div id="submissions-list">Loading...</div>
+      </section>
+
+      <!-- VIDEOS MODULE -->
+      <section id="videos-module" class="module-section">
+        <h2>Upload Video Lecture</h2>
+        <p class="fs-sm mb-2">Paste a secure URL (YouTube, Drive, etc) for your video lecture.</p>
+        <form id="video-form">
+          <div class="form-group">
+            <label>Video Title</label>
+            <input type="text" id="video-title" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Video URL</label>
+            <input type="url" id="video-url" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Upload Video Link</button>
+        </form>
+        <div id="video-msg" class="mt-1" style="color: var(--success-color);"></div>
+
+        <h3 class="mt-3">Active Video Lectures</h3>
+        <div id="faculty-video-list">Loading...</div>
+      </section>
+
+      <!-- LIVE CLASSES MODULE -->
+      <section id="live-module" class="module-section">
+        <h2>Schedule Live Class</h2>
+        <form id="live-form" class="mt-2">
+          <div class="form-group">
+            <label>Session Title</label>
+            <input type="text" id="live-title" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Meeting Link (e.g. GMeet, Zoom)</label>
+            <input type="url" id="live-url" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Scheduled Time</label>
+            <input type="datetime-local" id="live-time" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Schedule Class</button>
+        </form>
+        <div id="live-msg" class="mt-1" style="color: var(--success-color);"></div>
+
+        <h3 class="mt-3">Scheduled Classes</h3>
+        <div id="faculty-live-list">Loading...</div>
+      </section>
+
+      <!-- ANNOUNCEMENTS MODULE -->
+      <section id="announcements-module" class="module-section">
+        <h2>Announcements</h2>
+        <form id="announcement-form" class="mt-2 mb-3">
+          <div class="form-group">
+            <label>Announcement Content</label>
+            <textarea id="ann-content" class="form-control" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Post Announcement</button>
+        </form>
+        <h3>Active Announcements</h3>
+        <div id="announcement-list" class="mt-2">Loading...</div>
+      </section>
+
+      <!-- IMAGES MODULE -->
+      <section id="images-module" class="module-section">
+        <h2>Post Images / Notes</h2>
+        <p class="fs-sm mb-2">Provide a direct link to an image (Google Drive, Imgur, etc.) to share visual materials.</p>
+        <form id="image-form">
+          <div class="form-group">
+            <label>Image Title</label>
+            <input type="text" id="image-title" class="form-control" placeholder="e.g. Calculus Cheat Sheet" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="image-desc" class="form-control" rows="2" placeholder="Explain the diagram or add notes..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="image-url" class="form-control" placeholder="https://..." required>
+          </div>
+          <button type="submit" class="btn btn-primary">Share Image</button>
+        </form>
+        <div id="image-msg" class="mt-1" style="color: var(--success-color);"></div>
+
+        <h3 class="mt-3">Shared Images & Notes</h3>
+        <div id="faculty-image-list">Loading...</div>
+      </section>
+
+      <!-- QUIZZES MODULE -->
+      <section id="quizzes-module" class="module-section">
+        <h2>Create Quiz</h2>
+        <p class="fs-sm mb-2">Create a quiz using an external document (e.g. Google Docs/Forms). Paste the link here, and specify the correct options in order to enable automatic checking for students.</p>
+        <form id="quiz-form">
+          <div class="form-group">
+            <label>Quiz Title</label>
+            <input type="text" id="quiz-title" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Document/Form URL</label>
+            <input type="url" id="quiz-url" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Correct Answers (Comma separated, e.g. A,C,D,B)</label>
+            <input type="text" id="quiz-answers" class="form-control" placeholder="A,B,C,D" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Publish Quiz</button>
+        </form>
+        <div id="quiz-msg" class="mt-1" style="color: var(--success-color);"></div>
+
+        <h3 class="mt-3">Active Quizzes</h3>
+        <div id="faculty-quiz-list">Loading...</div>
+
+        <h3 class="mt-3">Recent Quiz Scores</h3>
+        <p class="fs-sm text-secondary mb-2">Logs of submitted quiz evaluations.</p>
+        <div id="quiz-scores-list">Loading...</div>
+      </section>
+
+      <!-- DOUBTS MODULE -->
+      <section id="doubts-module" class="module-section">
+        <h2>Student Doubts</h2>
+        <p class="fs-sm mb-2">Review questions asked by students in your branch. You can reply or delete inappropriate doubts.</p>
+        <div class="mt-2" id="doubts-list">Loading...</div>
+      </section>
+
+      <!-- ACTIVITY LOGS MODULE -->
+      <section id="activity-module" class="module-section">
+        <h2>Student Activity Logs</h2>
+        <p class="fs-sm mb-2 text-secondary">A live feed of interactions by students in your branch.</p>
+        <div id="activity-list" class="mt-2" style="max-height: 500px; overflow-y: auto;">Loading logs...</div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- STUDENT ANALYSIS MODAL -->
+  <div id="analysis-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-container" style="max-width: 800px; width: 90%; max-height: 85vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+        <h2 id="analysis-student-name">Student Analysis</h2>
+        <button id="close-analysis" class="btn btn-outline btn-small"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="grid-2 mb-2">
+        <div class="item-card" style="text-align: center;">
+          <h4 class="text-secondary">Avg. Quiz Score</h4>
+          <h2 id="analysis-avg-score" class="text-gradient">-%</h2>
+        </div>
+        <div class="item-card" style="text-align: center;">
+          <h4 class="text-secondary">Total Activities</h4>
+          <h2 id="analysis-total-activities" class="text-gradient">0</h2>
+        </div>
+      </div>
+      
+      <div style="margin-top: 1.5rem;">
+        <h3 class="mb-2"><i class="fa-solid fa-star text-gradient"></i> Quiz History</h3>
+        <div id="analysis-quizzes-list" class="fs-sm">Loading...</div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <h3 class="mb-2"><i class="fa-solid fa-file-signature text-gradient"></i> Assignment Submissions</h3>
+        <div id="analysis-assignments-list" class="fs-sm">Loading...</div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <h3 class="mb-2"><i class="fa-solid fa-chart-line text-gradient"></i> Recent Interaction History</h3>
+        <div id="analysis-activity-list" class="fs-sm">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/url-helper.js"></script>
+  <script src="js/faculty.js"></script>
+</body>
+</html>

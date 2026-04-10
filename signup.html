@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - NexusLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <i class="fa-solid fa-graduation-cap text-gradient"></i>
+      <span>Nexus<span class="text-gradient">Learn</span></span>
+    </a>
+  </div>
+
+  <div class="auth-wrapper">
+    <div class="glass-container auth-card">
+      <h2 class="auth-title">Create Account</h2>
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+        </div>
+
+        <div class="grid-2" style="gap: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="rollno">Roll No</label>
+            <input type="text" id="rollno" class="form-control" placeholder="e.g. 12345S or 67890F" required
+              title="Must end with 'S' for Student or 'F' for Faculty">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="branch">Branch</label>
+            <select id="branch" class="form-select" required>
+              <option value="" disabled selected>Select Branch</option>
+              <option value="CS">Computer Science</option>
+              <option value="IT">Information Tech</option>
+              <option value="ECE">Electronics</option>
+              <option value="ME">Mechanical</option>
+              <option value="CE">Civil</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group mt-3">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="example@gmail.com" pattern=".+@gmail\.com$"
+            title="Email must end with @gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required minlength="6">
+        </div>
+
+
+
+        <div id="error-message" class="text-danger hidden mb-2"
+          style="color: var(--danger-color); font-size: 0.875rem;"></div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submit-btn">
+          Sign Up
+        </button>
+        <div class="loader mt-2" id="loader"></div>
+      </form>
+
+      <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+        Already have an account? <a href="login.html">Log In</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>
